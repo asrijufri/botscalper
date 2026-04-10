@@ -1,0 +1,23 @@
+[Unit]
+Description=Meme Coin Trading Bot
+After=network.target postgresql.service redis.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/workspace/meme-trader-bot
+Environment="PATH=/workspace/meme-trader-bot/venv/bin"
+EnvironmentFile=/workspace/.env
+ExecStart=/workspace/meme-trader-bot/venv/bin/python bot.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/workspace/logs/bot_stdout.log
+StandardError=append:/workspace/logs/bot_stderr.log
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
